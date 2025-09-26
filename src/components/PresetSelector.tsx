@@ -79,7 +79,7 @@ export function PresetSelector({
           <div className="w-full flex flex-col">
             {QUALITY_PRESETS.map(preset => (
               <Tooltip key={preset.id}>
-                <TooltipTrigger>
+                <TooltipTrigger asChild>
                   <SelectItem className="p-3" value={preset.id}>
                     <div className="flex items-center gap-2 w-full">
                       <span className="text-lg mt-0.5">{preset.icon}</span>

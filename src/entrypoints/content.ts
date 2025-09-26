@@ -103,6 +103,28 @@ export default defineContentScript({
         // biome-ignore lint: debugging parser output during development
         console.log("Parsed media listings with preferences:", mediaListings)
 
+        if (mediaListings.length === 1) {
+          console.log("Only one media listing found; skipping analysis.")
+          handleAnalysisComplete({ recommendedId: mediaListings[0].id })
+
+          return {
+            count: 1,
+            items: mediaListings.map(item => ({
+              codec: item.codec,
+              hdr: item.hdr,
+              id: item.id,
+              isDualAudio: item.isDualAudio,
+              resolution: item.resolution,
+              sizeInGB: item.sizeInGB,
+              subtitles: item.subtitles,
+              title: item.title,
+            })),
+            message: "Only one media listing found; no analysis needed.",
+            sample: mediaListings[0].title,
+            site: window.location.hostname,
+          }
+        }
+
         if (mediaListings.length > 0) {
           // Send structured data to the background script for analysis
           browser.runtime

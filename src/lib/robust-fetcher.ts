@@ -65,7 +65,9 @@ export async function fetchWithRetry(
 
       // Check if response status indicates a server error
       if (response.status >= 500) {
-        throw new Error(`Server error: ${response.status} ${response.statusText}`)
+        const error = new Error(`Server error: ${response.status} ${response.statusText}`)
+        ;(error as { status?: number }).status = response.status
+        throw error
       }
 
       // If we get here, the request was successful

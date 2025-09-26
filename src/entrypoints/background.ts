@@ -2,11 +2,15 @@ import { fetchJsonWithRetry } from "@/lib/robust-fetcher"
 
 const API_ENDPOINT = "https://quality-lens.vercel.app/api/analyze"
 
+type result = {
+  recommendedId: string
+}
+
 export default defineBackground(() => {
   browser.runtime.onMessage.addListener(async (message, sender) => {
     if (message.type === "ANALYZE_MEDIA") {
       try {
-        const result = await fetchJsonWithRetry(
+        const result: result = await fetchJsonWithRetry(
           API_ENDPOINT,
           {
             body: JSON.stringify({
