@@ -24,6 +24,7 @@ export default defineContentScript({
 
       if (message.type === "ANALYZE_WITH_PREFERENCES") {
         const result = analyzeWithPreferences(message.preferences)
+        console.log("Analysis result:", result)
         sendResponse(result)
         return true // Keep message channel open for async response
       }
@@ -343,5 +344,5 @@ export default defineContentScript({
       })
     }
   },
-  matches: ["*://*.uhdmovies.cat/*", "*://*.nyaa.si/*"],
+  matches: ["*://*.uhdmovies.rip/*", "*://*.nyaa.si/*"],
 })

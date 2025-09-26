@@ -20,12 +20,12 @@ export default defineConfig({
       // 1. Permissions for content scripts to run on target sites.
       //    (WXT also uses the `matches` property in the content script definition,
       //    but including it here is best practice for clarity and future needs).
-      "*://*.uhdmovies.cat/*",
+      "*://*.uhdmovies.rip/*",
       "*://*.nyaa.si/*",
 
       // 2. Permission for the background script to make API calls to your backend.
       //    Replace with your actual backend domain.
-      "https://api.your-ai-service.com/*",
+      "https://quality-lens.vercel.app/*",
     ],
     name: "Quality Lens 🔍",
 

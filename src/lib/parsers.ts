@@ -3,7 +3,7 @@ import type { MediaInfo } from "@/types"
 import { SITE_CONFIGS } from "@/types"
 
 /**
- * Parses media listings from uhdmovies.cat, supporting both movies and TV shows.
+ * Parses media listings from uhdmovies.rip, supporting both movies and TV shows.
  */
 function parseUhdMovies(): MediaInfo[] {
   const results: MediaInfo[] = []
@@ -145,9 +145,10 @@ function parseNyaaSi(): MediaInfo[] {
 
 // The host switcher and utility functions
 export function getParserForHost(hostname: string): (() => MediaInfo[]) | null {
-  // Match uhdmovies with any top-level domain (e.g. uhdmovies.cat, uhdmovies.email)
+  // Match uhdmovies with any top-level domain (e.g. uhdmovies.rip, uhdmovies.tube, uhdmovies.email, uhdmovies.cat)
   const uhdRegex = /(^|\.)uhdmovies\.[^.]+$/i
   if (uhdRegex.test(hostname)) {
+    console.log("Matched uhdmovies parser")
     return parseUhdMovies
   }
 

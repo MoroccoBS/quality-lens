@@ -6,7 +6,7 @@ This is a **WXT-based browser extension** for analyzing media quality options on
 
 ### Core Functionality
 
-- **Quality Analysis**: AI-powered analysis of media listings on sites like `uhdmovies.cat`, `nyaa.si`
+- **Quality Analysis**: AI-powered analysis of media listings on sites like `uhdmovies.tube`, `nyaa.si`
 - **Smart Recommendations**: Finds optimal quality-to-size ratio based on user preferences
 - **Auto-Navigation**: Scrolls to and highlights the recommended choice on the page
 - **User Preferences**: Popup interface for selecting criteria (1080p/4K, HDR/SDR, IMAX, etc.)
@@ -32,7 +32,7 @@ This is a **WXT-based browser extension** for analyzing media quality options on
 ### WXT Framework Conventions
 
 - Use `defineBackground()` for background scripts handling API calls and data processing
-- Use `defineContentScript()` with `matches` array targeting media sites (`*.uhdmovies.cat`, `*.nyaa.si`)
+- Use `defineContentScript()` with `matches` array targeting media sites (`*.uhdmovies.tube`, `*.nyaa.si`)
 - Popup manages user preferences and displays analysis results
 - Background-Content messaging for coordinating analysis and highlighting
 - WXT handles manifest generation and cross-browser compatibility
@@ -102,7 +102,7 @@ bun compile          # TypeScript check only
 
 ## Extension-Specific Considerations
 
-- **Content Scripts**: Need explicit `matches` patterns for target websites (`*.uhdmovies.cat`, `*.nyaa.si`)
+- **Content Scripts**: Need explicit `matches` patterns for target websites (`*.uhdmovies.tube`, `*.nyaa.si`)
 - **DOM Manipulation**: Highlight and scroll to recommended media options
 - **Background API**: Service worker context for backend communication (limited APIs)
 - **Popup Constraints**: Limited real estate (~300x400px) for preference selection interface
